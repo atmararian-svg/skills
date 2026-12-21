@@ -1,0 +1,14 @@
+{
+  "name": "drunkfurt-reel",
+  "private": true,
+  "description": "DRUNKFURT showreel: the site's footage on the CRT screen of a 3D arcade cabinet, rendered frame by frame to MP4.",
+  "scripts": {
+    "texture": "python3 extract-texture.py assets/cab.glb assets/tex-orig.png && node tex.cjs",
+    "stills": "node render.cjs reel.json out/reel --still 4,9,20.5,36",
+    "render": "node render.cjs reel.json out/reel.mp4"
+  },
+  "dependencies": {
+    "playwright": "^1.48.2",
+    "three": "0.160.0"
+  }
+}

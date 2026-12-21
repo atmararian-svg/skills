@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1350px; overflow:hidden; background:#000; }
+#stage { position:absolute; inset:0; overflow:hidden; background:#050303; }
+#gl { position:absolute; inset:0; width:1080px; height:1350px; }
+
+/* CRT screen, mapped onto the model's screen with matrix3d */
+#screenWrap { position:absolute; left:0; top:0; width:780px; height:496px; transform-origin:0 0; border-radius:46px / 40px; overflow:hidden; background:#000; }
+#screen { position:absolute; inset:0; filter:url(#chroma); }
+#screen video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000; opacity:0; }
+#noise { position:absolute; inset:0; width:100%; height:100%; opacity:0; mix-blend-mode:screen; image-rendering:pixelated; }
+#scan { position:absolute; inset:0; background:repeating-linear-gradient(rgba(0,0,0,.28) 0 1.5px, rgba(0,0,0,0) 1.5px 4px); mix-blend-mode:multiply; }
+#roll { position:absolute; left:0; right:0; height:120px; top:0; background:linear-gradient(rgba(255,255,255,0), rgba(255,255,255,.05), rgba(255,255,255,0)); }
+#vig { position:absolute; inset:0; box-shadow:inset 0 0 90px 30px rgba(0,0,0,.85), inset 0 0 20px 6px rgba(0,0,0,.9); border-radius:46px / 40px; }
+#glass { position:absolute; inset:0; border-radius:46px / 40px;
+  background: radial-gradient(120% 80% at 25% 8%, rgba(255,255,255,.13), rgba(255,255,255,0) 45%), linear-gradient(160deg, rgba(255,255,255,.05), rgba(255,255,255,0) 35%); }
+#power { position:absolute; left:50%; top:50%; width:100%; height:100%; transform:translate(-50%,-50%); background:#fff; box-shadow:0 0 30px 10px rgba(255,255,255,.6); opacity:0; }
+#black { position:absolute; inset:0; background:#000; }
+
+#grain { position:absolute; inset:0; width:1080px; height:1350px; opacity:.07; mix-blend-mode:overlay; }
+#vign { position:absolute; inset:0; background:radial-gradient(75% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.65) 100%); pointer-events:none; }
+#fade { position:absolute; inset:0; background:#000; opacity:0; }
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="chroma" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+    <feOffset in="r" id="offR" dx="-1.5" dy="0" result="r2"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+    <feOffset in="b" id="offB" dx="1.5" dy="0" result="b2"/>
+    <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+    <feBlend in="rg" in2="b2" mode="screen"/>
+  </filter>
+</svg>
+<div id="stage">
+  <canvas id="gl" width="1080" height="1350"></canvas>
+  <div id="screenWrap">
+    <div id="screen"></div>
+    <canvas id="noise" width="240" height="160"></canvas>
+    <div id="scan"></div><div id="roll"></div><div id="vig"></div><div id="glass"></div>
+    <div id="power"></div><div id="black"></div>
+  </div>
+  <canvas id="grain" width="270" height="338"></canvas>
+  <div id="vign"></div>
+  <div id="fade"></div>
+</div>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+<script type="module" src="t3d.js"></script>
+</body></html>

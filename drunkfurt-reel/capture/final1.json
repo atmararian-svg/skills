@@ -1,0 +1,2 @@
+{"w":1440,"h":900,"dpr":1,"fps":30,"shootEvery":1,"q":90,
+ "steps":[{"mark":"load"},{"wait":7.2},{"mark":"gate"},{"click":".snd-half--off"},{"wait":6.5},{"mark":"scroll"},{"scroll":15800,"over":33,"linear":true},{"mark":"action"},{"wait":1.5}]}

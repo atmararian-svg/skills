@@ -1,0 +1,41 @@
+# DRUNKFURT showreel
+
+Шоурил сайта [drunkfurt.arianatmar.com](https://drunkfurt.arianatmar.com/): сцены сайта играют на CRT-экране 3D игрового
+автомата в тёмной комнате с красным светом. Без звука и надписей, 4:5 (1080×1350), 30 к/с.
+
+Сцена рендерится покадрово в headless Chrome (three.js + HTML-слои экрана), кадры собираются в MP4 через ffmpeg.
+
+## Что в папке
+
+| Файл | Что делает |
+|------|------------|
+| `index3d.html`, `t3d.js` | Сцена: автомат, свет, камера, CRT-экран (сканлайны, расслоение цвета, помехи на склейках, включение и выключение кинескопа). `window.__seek(t)` ставит кадр на время `t`. |
+| `reel.json` | Монтаж: какие отрезки записи идут на экран (`in`, `dur`, `rate`, `soft` = склейка без помех) и где камера наезжает в экран (`zooms`: пары индексов клипов). |
+| `render.cjs` | Рендер: `node render.cjs reel.json out/reel.mp4`, проверка кадров: `--still 4,20.5`. |
+| `tex.html`, `tex.cjs`, `logo.svg` | Новая текстура корпуса: логотип DRUNKFURT из хедера сайта вместо ARCADE, царапины, сколы, грязь. |
+| `extract-texture.py` | Достаёт исходную текстуру из `.glb`. |
+| `prep.sh` | Готовит запись экрана: срезает рамку, 1920 px, 30 к/с, частые ключевые кадры. |
+| `capture/cap.cjs` | Запасной способ снять сайт без записи экрана: покадровая съёмка с виртуальным временем (для машин без видеокарты). |
+
+## Чего здесь нет (лежит в `assets/`, в git не попадает)
+
+- `assets/cab.glb`: модель «Arcade machine standup», автор circuitbone,
+  [Sketchfab](https://sketchfab.com/3d-models/arcade-machine-standup-ed479edc5363482e9b03ec67d6f3694a), лицензия Sketchfab Standard.
+  Выкладывать её в открытый репозиторий нельзя, поэтому её и текстуры из неё здесь нет.
+- `assets/rec.mp4`: запись экрана сайта (слишком большая для git).
+
+## Как собрать заново
+
+```bash
+npm install
+npx playwright install chromium        # если Chromium для Playwright ещё не стоит
+# нужен ffmpeg и python3
+
+mkdir -p assets && cp /path/to/arcade_machine_standup.glb assets/cab.glb
+npm run texture                         # assets/tex-orig.png -> assets/tex-new.png
+./prep.sh "/path/to/Запись экрана.mp4"  # -> assets/rec.mp4
+npm run stills                          # пара кадров в out/ для проверки
+npm run render                          # out/reel.mp4
+```
+
+Тайминги в `reel.json` привязаны к записи от 21.12.2026 (185,8 с). С новой записью поправь `in` у клипов.

@@ -1,0 +1,5 @@
+# Licensed model and everything derived from it (Sketchfab Standard: not for redistribution)
+assets/
+# Renders
+out/
+node_modules

@@ -1,0 +1,19 @@
+{"clips":[
+ {"src":"assets/rec.mp4","in":4.0,"dur":2.8},
+ {"src":"assets/rec.mp4","in":9.2,"dur":2.4},
+ {"src":"assets/rec.mp4","in":12.6,"dur":2.6},
+ {"src":"assets/rec.mp4","in":29.0,"dur":2.6},
+ {"src":"assets/rec.mp4","in":36.2,"dur":2.8},
+ {"src":"assets/rec.mp4","in":43.4,"dur":1.8},
+ {"src":"assets/rec.mp4","in":51.0,"dur":3.2},
+ {"src":"assets/rec.mp4","in":55.5,"dur":2.2},
+ {"src":"assets/rec.mp4","in":80.4,"dur":2.0},
+ {"src":"assets/rec.mp4","in":97.6,"dur":2.4},
+ {"src":"assets/rec.mp4","in":116.6,"dur":1.8},
+ {"src":"assets/rec.mp4","in":119.6,"dur":2.4},
+ {"src":"assets/rec.mp4","in":124.0,"dur":2.2},
+ {"src":"assets/rec.mp4","in":169.8,"dur":2.2},
+ {"src":"assets/rec.mp4","in":173.6,"dur":2.0,"rate":1.5,"soft":true},
+ {"src":"assets/rec.mp4","in":177.6,"dur":2.0,"rate":1.2,"soft":true},
+ {"src":"assets/rec.mp4","in":181.6,"dur":2.2,"soft":true}
+],"zooms":[[2,4],[6,8],[11,15]]}

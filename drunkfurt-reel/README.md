@@ -40,3 +40,15 @@ npm run render                          # out/reel.mp4
 ```
 
 Тайминги в `reel.json` привязаны к записи от 21.12.2026 (185,8 с). С новой записью поправь `in` у клипов.
+
+## Музыка
+
+`music.py` синтезирует саундтрек кодом (без сэмплов): 128 BPM, ля минор, бочка/хлопки/хэты, бас с сайдчейном,
+арпеджио, пэд, райзеры, удары на склейках, звук включения/выключения CRT. Тайминги читаются из того же JSON,
+длины клипов в `teaser.json` кратны доле (60/128 с), поэтому каждая склейка падает на бит.
+
+```bash
+pip install numpy scipy soundfile
+python3 music.py teaser.json out/teaser-music.wav
+ffmpeg -i out/teaser.mp4 -i out/teaser-music.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -shortest out/teaser-music.mp4
+```
